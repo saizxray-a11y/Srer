@@ -1,0 +1,42 @@
+-- Brainrot Fake Steal Script (SAFE, LOCAL ONLY)
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local label = Instance.new("TextLabel")
+label.Size = UDim2.fromScale(0.6, 0.2)
+label.Position = UDim2.fromScale(0.2, 0.4)
+label.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+label.TextColor3 = Color3.fromRGB(0, 255, 0)
+label.TextScaled = true
+label.Font = Enum.Font.Arcade
+label.Parent = gui
+
+local brainrot = {
+	"STEALING BRAIN CELLS...",
+	"DOWNLOADING WIFI...",
+	"BORROWING FPS...",
+	"STEALING RAM FROM AIR...",
+	"YOINKING THOUGHTS...",
+	"SERVER CONFUSED 💀",
+	"SUCCESS: +0 IQ"
+}
+
+while true do
+	label.Text = brainrot[math.random(#brainrot)]
+	label.Rotation = math.random(-10, 10)
+	task.wait(0.6)
+end
+local RunService = game:GetService("RunService")
+local cam = workspace.CurrentCamera
+
+RunService.RenderStepped:Connect(function()
+	cam.CFrame = cam.CFrame * CFrame.new(
+		math.random(-2,2)/100,
+		math.random(-2,2)/100,
+		0
+	)
+end)
